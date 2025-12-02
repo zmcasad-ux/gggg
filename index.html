@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zubair Medicine — Billing System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="logo.svg" alt="Zubair Medicine" class="logo" />
+        <div>
+          <h1>Zubair Medicine</h1>
+          <p class="subtitle">Simple, fast & professional offline billing system</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btn-load-sample" class="btn primary">Load Sample Data</button>
+        <button id="btn-save-products" class="btn">Save Products</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel products-panel card">
+        <div class="panel-head">
+          <h2>Products</h2>
+          <div class="search-row">
+            <input id="search" placeholder="Search product name or code..." />
+            <select id="category"></select>
+          </div>
+        </div>
+        <div id="products-list" class="products-list"></div>
+        <div class="panel-foot">
+          <button id="btn-add-product" class="btn">Add Product</button>
+        </div>
+      </section>
+
+      <section class="panel invoice-panel card">
+        <div class="panel-head">
+          <h2>Invoice</h2>
+          <div class="muted">Invoice #: <input id="invoice-number" value="INV-" /></div>
+        </div>
+
+        <div class="invoice-meta">
+          <div><input id="cust-name" placeholder="Customer name" /></div>
+          <div><input id="cust-phone" placeholder="Phone" /></div>
+          <div class="muted">Date: <span id="invoice-date"></span></div>
+        </div>
+
+        <div class="cart-wrap">
+          <table class="cart-table">
+            <thead>
+              <tr><th>Item</th><th>Price</th><th>Qty</th><th class="right">Amount</th><th></th></tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+          </table>
+        </div>
+
+        <div class="totals">
+          <div class="line"><div>Subtotal</div><div id="subtotal">Rs 0.00</div></div>
+          <div class="line"><div>Discount (Rs)</div><div><input id="discount" type="number" value="0" /></div></div>
+          <div class="line"><div>Tax (%)</div><div><input id="tax" type="number" value="5" /></div></div>
+          <hr/>
+          <div class="line total"><div>Total</div><div id="total">Rs 0.00</div></div>
+        </div>
+
+        <div class="toolbar">
+          <button id="btn-save-invoice" class="btn primary">Save Invoice</button>
+          <button id="btn-export-json" class="btn">Export JSON</button>
+          <button id="btn-export-csv" class="btn">Export CSV</button>
+          <button id="btn-print" class="btn">Print</button>
+          <button id="btn-clear" class="btn warning">Clear</button>
+        </div>
+
+        <div id="saved-invoices" class="saved-invoices"></div>
+      </section>
+    </main>
+
+    <footer class="footer muted">
+      Built for Zubair Medicine • Offline-ready • Save to localStorage • Export friendly
+    </footer>
+  </div>
+
+  <!-- Templates -->
+  <template id="product-row-tpl">
+    <div class="product-row">
+      <div class="info"><div class="name"></div><div class="meta muted"></div></div>
+      <div class="controls">
+        <input class="qty" type="number" value="1" min="1" />
+        <button class="btn add">Add</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

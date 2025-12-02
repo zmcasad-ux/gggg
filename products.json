@@ -1,0 +1,30 @@
+[
+  {
+    "code": "P001",
+    "name": "Paracetamol 500mg",
+    "price": 50,
+    "stock": 120,
+    "category": "Analgesic"
+  },
+  {
+    "code": "P002",
+    "name": "Amoxicillin 250mg",
+    "price": 120,
+    "stock": 60,
+    "category": "Antibiotic"
+  },
+  {
+    "code": "P003",
+    "name": "Vitamin C 500mg",
+    "price": 80,
+    "stock": 80,
+    "category": "Supplement"
+  },
+  {
+    "code": "P004",
+    "name": "Cough Syrup 100ml",
+    "price": 220,
+    "stock": 40,
+    "category": "Respiratory"
+  }
+]
